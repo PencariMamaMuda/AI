@@ -25,12 +25,12 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.7'
 
       - name: Extract project
         run: |
           rm -rf source
-          unzip -q StarlingWindows-Android16-BuildReady.zip -d source
+          unzip -q StarlingWindows-NeonGlass-v6.zip -d source
           test -f source/settings.gradle
           test -f source/app/build.gradle
 
@@ -45,7 +45,7 @@ jobs:
           fi
           test -n "$sdkmanager_path"
           yes | "$sdkmanager_path" --licenses >/dev/null
-          "$sdkmanager_path" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          "$sdkmanager_path" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build APK
         working-directory: source
@@ -54,6 +54,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: StarlingWindows-FREE-debug
+          name: Win11Desktop-APK
           path: source/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
