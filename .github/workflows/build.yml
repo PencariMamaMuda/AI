@@ -37,11 +37,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p project-src
-          if [[ -f settings.gradle || -f settings.gradle.kts ]]; then
-            echo "Project files already exist in repository root."
-            cp -a . project-src/
-          else
+          if [[ ! -f settings.gradle && ! -f settings.gradle.kts ]]; then
+            mkdir -p project-src
             ZIP_FILE="$(find . -maxdepth 2 -type f -iname '*.zip' ! -path './project-src/*' | head -n 1)"
             if [[ -z "$ZIP_FILE" ]]; then
               echo "ERROR: No project ZIP found in repository."
@@ -50,7 +47,7 @@ jobs:
             echo "Extracting: $ZIP_FILE"
             unzip -q "$ZIP_FILE" -d project-src
           fi
-          ROOT="$(find project-src -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\\n' | head -n 1)"
+          ROOT="$(find . -maxdepth 3 -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path './.git/*' -printf '%h\\n' | head -n 1)"
           if [[ -z "$ROOT" ]]; then
             echo "ERROR: settings.gradle not found after extraction."
             find project-src -maxdepth 3 -type f | head -100
