@@ -1,0 +1,22 @@
+/* Android apps on the desktop: picker (the floating-window set-up lives in activation.css) */
+.dp { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
+.dp-top { position: relative; }
+.dp-si { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: grid; color: var(--text-2); pointer-events: none; } .dp-si .gi { width: 14px; height: 14px; }
+.dp-input { width: 100%; height: 36px; padding: 0 12px 0 32px; border: 1px solid var(--border); border-bottom: 2px solid var(--border-strong); border-radius: 6px; background: var(--control); color: var(--text); font: inherit; outline: 0; -webkit-appearance: none; appearance: none; }
+.dp-input:focus { border-bottom-color: var(--accent); } .dp-input::-webkit-search-cancel-button { display: none; }
+.dp-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dp-sys { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--text-2); }
+.dp-list { display: flex; flex-direction: column; gap: 2px; height: 330px; max-height: 46vh; overflow: auto; padding-right: 2px; }
+.dp-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 4px 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); text-align: left; font: inherit; }
+.dp-row:hover { background: var(--hover); } .dp-row.on { background: var(--hover-strong); }
+.dp-ic { width: 34px; height: 34px; flex: none; border-radius: 8px; object-fit: contain; }
+.dp-t { flex: 1; min-width: 0; display: flex; flex-direction: column; } .dp-t b { font-weight: 500; font-size: .88rem; } .dp-t small { color: var(--text-2); font-size: .72rem; }
+.dp-add { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px; background: var(--control); font-size: .76rem; color: var(--text); }
+.dp-row.on .dp-add { background: var(--accent); color: #fff; } .dp-add .gi { width: 12px; height: 12px; } .dp-add i { font-style: normal; }
+.dp-more { align-self: center; margin: 6px 0; }
+.dp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--text-2); }
+.dp-ff { height: 26px; padding: 0 12px; border: 0; border-radius: 13px; font: inherit; font-size: .76rem; cursor: pointer; }
+.dp-ff.todo { background: color-mix(in srgb, #e8892f 25%, transparent); color: var(--text); } .dp-ff.ready { background: var(--control); color: var(--text); } .dp-ff.on { background: color-mix(in srgb, #3aa55d 28%, transparent); color: var(--text); }
+.st-ci { width: 30px; height: 30px; object-fit: contain; border-radius: 7px; }
+
+@media (prefers-reduced-motion: reduce) {

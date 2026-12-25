@@ -1,0 +1,126 @@
+/* PrismaDroid dex - application windows */
+#windows-layer { position: absolute; left: 0; top: 0; right: 0; bottom: var(--tb-h); isolation: isolate; z-index: 10; overflow: hidden; pointer-events: none; }
+.win {
+  position: absolute; display: flex; flex-direction: column; pointer-events: auto; border: 1px solid var(--win-border); border-radius: 10px;
+  background: var(--win-bg); box-shadow: 0 18px 55px rgba(0,0,0,.34), 0 3px 12px rgba(0,0,0,.22); overflow: hidden; color: var(--text);
+  transition: opacity .16s ease, transform .16s ease, box-shadow .16s, border-color .16s;
+  transform-origin: 50% 100%;
+}
+.win.active { box-shadow: 0 22px 65px rgba(0,0,0,.40), 0 0 0 1px color-mix(in srgb, var(--accent) 65%, transparent); border-color: var(--accent); }
+.win:not(.active) { filter: saturate(.96); }
+.win.opening { opacity: 0; transform: scale(.94) translateY(10px); }
+.win.closing { opacity: 0; transform: scale(.95); pointer-events: none; }
+.win.min { opacity: 0; transform: translateY(70%) scale(.6); pointer-events: none; visibility: hidden; transition: opacity .18s, transform .22s, visibility 0s .22s; }
+.win.max, .win.snapped { border-radius: 0; border-width: 0; }
+.win.max { box-shadow: none; }
+.win.dragging, .win.resizing { transition: none; user-select: none; }
+.win.dragging .w-body, .win.resizing .w-body { pointer-events: none; }
+.win.dragging { opacity: .96; }
+
+.w-bar { display: flex; align-items: center; height: 38px; flex: none; padding-left: 12px; background: var(--win-title-inactive); touch-action: none; border-bottom: 1px solid var(--border); }
+.win.active .w-bar { box-shadow: inset 0 -1px 0 var(--accent); }
+.win.active .w-bar { background: var(--win-title); }
+.w-ic { width: 18px; height: 18px; margin-right: 9px; }
+.w-title { font-size: .88rem; font-weight: 500; letter-spacing: .01em; }
+.w-title { max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.win.active .w-title { color: var(--text); }
+.w-spacer { flex: 1; align-self: stretch; }
+.wbtn { width: 46px; height: 38px; padding: 0; border: 0; background: transparent; color: var(--text); display: grid; place-items: center; transition: background .1s; }
+.wbtn .gi { width: 14px; height: 14px; stroke-width: 1.6; }
+.wbtn:hover { background: var(--hover-strong); }
+.wbtn.close { border-left: 1px solid transparent; }
+.wbtn.close:hover { background: #C42B1C; color: #fff; }
+.win.max .w-bar { border-bottom-color: transparent; }
+.win.max .wbtn:last-child:hover { border-top-right-radius: 0; }
+.w-body { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--win-bg); }
+
+/* resize handles: wide enough for a finger on the window edges */
+.rz { position: absolute; z-index: 5; touch-action: none; }
+.win.max .rz, .win.snapped .rz { display: none; }
+.rz-n { left: 10px; right: 10px; top: -4px; height: 9px; cursor: var(--cur-ns, ns-resize); }
+.rz-s { left: 10px; right: 10px; bottom: -4px; height: 9px; cursor: var(--cur-ns, ns-resize); }
+.rz-e { top: 10px; bottom: 10px; right: -4px; width: 9px; cursor: var(--cur-ew, ew-resize); }
+.rz-w { top: 10px; bottom: 10px; left: -4px; width: 9px; cursor: var(--cur-ew, ew-resize); }
+.rz-ne { top: -4px; right: -4px; width: 16px; height: 16px; cursor: var(--cur-nesw, nesw-resize); }
+.rz-nw { top: -4px; left: -4px; width: 16px; height: 16px; cursor: var(--cur-nwse, nwse-resize); }
+.rz-se { bottom: -4px; right: -4px; width: 18px; height: 18px; cursor: var(--cur-nwse, nwse-resize); }
+.rz-sw { bottom: -4px; left: -4px; width: 16px; height: 16px; cursor: var(--cur-nesw, nesw-resize); }
+
+#snap-preview { position: absolute; z-index: 9; border: 2px solid var(--accent); border-radius: 10px; background: var(--accent-soft); opacity: 0; pointer-events: none; transition: opacity .12s; }
+#snap-preview.show { opacity: 1; }
+#snap-preview[hidden] { display: block !important; visibility: hidden; }
+#snap-preview.show[hidden] { visibility: visible; }
+
+/* generic in-window layout helpers used by several apps */
+.app-toolbar { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--border); background: var(--surface); flex: none; }
+.app-toolbar .vsep { width: 1px; height: 20px; margin: 0 6px; background: var(--border-strong); }
+.app-status { display: flex; align-items: center; gap: 14px; height: 26px; padding: 0 12px; border-top: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); font-size: .8rem; flex: none; }
+.app-status .sp { flex: 1; }
+.app-scroll { flex: 1; min-height: 0; overflow: auto; }
+
+/* Motion profiles: preference is applied by the desktop shell and respects Reduce Motion. */
+html[data-motion="fast"] .win{transition-duration:.10s}
+html[data-motion="balanced"] .win{transition-duration:.16s}
+html[data-motion="smooth"] .win{transition-duration:.24s}
+html[data-motion="ultra"] .win{transition-duration:.32s}
+html[data-motion="none"] *,html[data-motion="none"] *::before,html[data-motion="none"] *::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
+
+/* ===== 6.2.2 performance ===== */
+.win { contain: layout style; }
+.win.min .w-body { content-visibility: hidden; }
+html.pd-drag *, html.pd-lite * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.pd-lite .win, html.pd-lite .win.active { box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+html.pd-lite .win, html.pd-lite .win * { transition-duration: .06s !important; animation-duration: .06s !important; }
+@media (prefers-reduced-motion: reduce) { .win, .win * { transition-duration: .01s !important; animation-duration: .01s !important; } }
+
+/* windows that belong to another virtual desktop */
+.win.vd-off { display: none !important; }
+
+/* ===== 6.2.3 resize outline (no will-change / no size containment while resizing: they made the window layer flicker) ===== */
+#rz-ghost { display: none; position: absolute; left: 0; top: 0; z-index: 9990; box-sizing: border-box; pointer-events: none;
+  border: 2px solid var(--accent); border-radius: var(--window-radius); background: var(--accent-soft); }
+
+
+/* ===== PrismaDroid Desktop Window Shell 2.0 =====
+   Desktop-first chrome. Content remains untouched so apps keep their own UI/aspect ratio. */
+.win {
+  border: 1px solid color-mix(in srgb, var(--win-border) 78%, #fff 22%);
+  border-radius: 12px;
+  background: var(--win-bg);
+  box-shadow: 0 24px 70px rgba(0,0,0,.42), 0 8px 22px rgba(0,0,0,.20);
+  overflow: hidden;
+}
+.win.active {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--win-border));
+  box-shadow: 0 26px 78px rgba(0,0,0,.46), 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.w-bar {
+  height: 42px;
+  min-height: 42px;
+  padding-left: 14px;
+  background: color-mix(in srgb, var(--win-title) 92%, #fff 8%);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+.win:not(.active) .w-bar { background: color-mix(in srgb, var(--win-title-inactive) 94%, #fff 6%); }
+.w-ic { width: 19px; height: 19px; margin-right: 10px; flex: 0 0 auto; }
+.w-title { font-size: .84rem; font-weight: 600; letter-spacing: 0; }
+.wbtn { width: 48px; height: 42px; }
+.wbtn:hover { background: color-mix(in srgb, var(--hover-strong) 82%, transparent); }
+.wbtn.close:hover { background: #c42b1c; }
+.w-body { background: var(--win-bg); }
+.win.max { border-radius: 0; }
+.win.max .w-bar { height: 42px; }
+.win.snapped { border-radius: 8px; }
+
+/* Windows-style focus indicator and a subtle inner frame around app content. */
+.win.active .w-body { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 42%, transparent); }
+
+/* Do not transform the content tree during window movement/resizing. This prevents the
+   'flattened/squashed screen' effect on WebView-heavy apps. */
+.win.dragging .w-body, .win.resizing .w-body { transform: none !important; }
+
+@media (pointer: coarse) {
+  .w-bar { height: 46px; min-height: 46px; }
+  .wbtn { width: 52px; height: 46px; }
+  .w-ic { width: 20px; height: 20px; }
+}

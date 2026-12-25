@@ -1,0 +1,31 @@
+/* PrismaDroid dex - progress window (Extract / Copy / Move), Windows 11 style, centred on the desktop. */
+.pg-wrap { position: absolute; inset: 0; z-index: 8400; display: grid; place-items: center; pointer-events: none; }
+.pg-box {
+  pointer-events: auto; width: min(460px, calc(100% - 24px)); border-radius: 8px; overflow: hidden; background: var(--win-bg); color: var(--text);
+  border: 1px solid var(--win-border); box-shadow: var(--win-shadow); opacity: 0; transform: scale(.96) translateY(6px); transition: opacity .16s, transform .16s;
+}
+.pg-wrap.open .pg-box { opacity: 1; transform: none; }
+.pg-bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 4px 0 10px; background: var(--win-title); border-bottom: 1px solid var(--border); font-size: .82rem; }
+.pg-ic { width: 16px; height: 16px; flex: none; }
+.pg-bt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-sp { flex: 1; }
+.pg-x { width: 40px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: var(--text); display: grid; place-items: center; }
+.pg-x:hover { background: #C42B1C; color: #fff; }
+.pg-x .gi { width: 14px; height: 14px; }
+.pg-body { padding: 14px 18px 16px; }
+.pg-title { font-size: .95rem; margin-bottom: 4px; }
+.pg-pct { font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; }
+.pg-graph { position: relative; height: 62px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-bottom: 10px; }
+.pg-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pg-area { fill: var(--accent-soft); stroke: none; }
+.pg-line { fill: none; stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.pg-fill { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); transition: width .12s linear; }
+.pg-route { font-size: .84rem; color: var(--text-2); margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--text); padding: 3px 4px; margin-bottom: 4px; font-size: .84rem; border-radius: 4px; }
+.pg-toggle:hover { background: var(--hover); }
+.pg-chev { display: grid; transition: transform .15s; }
+.pg-chev.up { transform: rotate(180deg); }
+.pg-chev .gi { width: 12px; height: 12px; }
+.pg-rows { font-size: .84rem; line-height: 1.7; color: var(--text-2); }
+.pg-rows b { color: var(--text); font-weight: 500; }
+.pg-rows span { overflow-wrap: anywhere; }

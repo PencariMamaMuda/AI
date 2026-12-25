@@ -1,0 +1,33 @@
+/* PrismaDroid dex - desktop surface, wallpaper and icons */
+#wallpaper, .wp-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #101B32; }
+#wallpaper, .wp-bg { overflow: hidden; }
+.wp-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; pointer-events: none; background: transparent; }
+.wp-video.on { opacity: 1; }
+#desktop-area { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tb-h); overflow: hidden; }
+#desktop-icons { position: absolute; inset: 0; left: var(--safe-l, 0px); right: var(--safe-r, 0px); }
+html.icons-hidden #desktop-icons { display: none; }
+
+.dicon {
+  position: absolute; width: 76px; height: 84px; padding: 6px 3px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border: 1px solid transparent; border-radius: 6px; color: var(--icon-label); text-align: center; touch-action: none;
+}
+.dicon .appic { width: 38px; height: 38px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.dicon-label { width: 100%; font-size: .8rem; line-height: 1.15; text-shadow: var(--icon-shadow); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.dicon:hover { background: rgba(255,255,255,.12); }
+.dicon.sel { background: rgba(120,160,255,.32); border-color: rgba(190,210,255,.6); }
+.dicon.dragging { opacity: .75; z-index: 5; transition: none; }
+html[data-icon-size="s"] .dicon { width: 64px; height: 72px; }
+html[data-icon-size="s"] .dicon .appic { width: 30px; height: 30px; }
+html[data-icon-size="s"] .dicon-label { font-size: .73rem; }
+html[data-icon-size="l"] .dicon { width: 92px; height: 100px; }
+html[data-icon-size="l"] .dicon .appic { width: 50px; height: 50px; }
+
+#select-rect { position: absolute; z-index: 3; border: 1px solid rgba(190,210,255,.9); background: rgba(120,160,255,.25); pointer-events: none; }
+
+.dicon .dicon-img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+html[data-icon-size="s"] .dicon .dicon-img{width:30px;height:30px}html[data-icon-size="l"] .dicon .dicon-img{width:50px;height:50px}
+
+/* Windows-style shortcut badge on every desktop item (system, Android and file shortcuts). */
+.dicon.shortcut::after{content:'↗';position:absolute;left:calc(50% - 21px);top:29px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;background:#f7f9fc;color:#172235;border:1px solid rgba(15,23,42,.32);border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.38);font:900 12px/1 Arial,sans-serif;z-index:2;pointer-events:none}
+html[data-icon-size="s"] .dicon.shortcut::after{top:25px;left:calc(50% - 17px);width:13px;height:13px;font-size:10px}
+html[data-icon-size="l"] .dicon.shortcut::after{top:36px;left:calc(50% - 27px);width:17px;height:17px;font-size:13px}

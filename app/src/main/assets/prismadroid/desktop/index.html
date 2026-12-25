@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="prisma">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src file: data: blob:; script-src file:; style-src file: 'unsafe-inline'; img-src file: data: blob: https:; media-src file: data: blob: https:; frame-src https:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'none'; form-action https:">
+<title>PrismaDroid dex</title>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/setup.css">
+<link rel="stylesheet" href="css/touchpad.css">
+<link rel="stylesheet" href="css/android-apps.css">
+<link rel="stylesheet" href="css/activation.css">
+<link rel="stylesheet" href="css/browser.css">
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/taskbar.css">
+<link rel="stylesheet" href="css/start-menu.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/explorer.css">
+<link rel="stylesheet" href="css/progress.css">
+<link rel="stylesheet" href="css/media.css">
+<link rel="stylesheet" href="css/terminal.css">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/apps-system.css">
+<link rel="stylesheet" href="css/widgets.css">
+<link rel="stylesheet" href="css/cursors.css">
+<link rel="stylesheet" href="css/prisma-engine.css">
+<link rel="stylesheet" href="css/web-apps.css">
+</head>
+<body>
+<div id="app">
+  <div id="unsupported" class="stage" hidden></div>
+
+  <section id="stage-setup" class="stage" hidden></section>
+  <section id="stage-boot" class="stage" hidden></section>
+  <section id="stage-login" class="stage" hidden></section>
+
+  <section id="stage-desktop" class="stage" hidden>
+    <div id="wallpaper" class="wp-bg"></div>
+    <div id="desktop-area">
+      <div id="desktop-icons"></div>
+      <div id="select-rect" hidden></div>
+    </div>
+    <div id="widgets-layer"></div>
+    <div id="windows-layer"></div>
+    <div id="snap-preview" hidden></div>
+
+    <div id="start-menu" class="flyout" hidden></div>
+    <div id="search-panel" class="flyout" hidden></div>
+    <div id="quick-settings" class="flyout" hidden></div>
+    <div id="notif-center" class="flyout" hidden></div>
+    <div id="task-view" hidden></div>
+    <div id="taskbar-reveal"></div>
+    <div id="taskbar"></div>
+    <div id="banner-host"></div>
+  </section>
+
+  <section id="stage-lock" class="stage" hidden></section>
+  <section id="stage-power" class="stage" hidden></section>
+  <div id="overlay-root"></div>
+</div>
+
+<script src="js/native-bridge.js"></script>
+<script src="js/core.js"></script>
+<script src="js/perf.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/personalization.js"></script>
+<script src="js/window-manager.js"></script>
+<script src="js/vdesk.js"></script>
+<script src="js/search.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/taskbar.js"></script>
+<script src="js/start-menu.js"></script>
+<script src="js/quick-settings.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/file-explorer.js"></script>
+<script src="js/store.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/notepad.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/browser.js"></script>
+<script src="js/monitor.js"></script>
+<script src="js/task-manager.js"></script>
+<script src="js/launcher.js"></script>
+<script src="js/prisma-engine.js"></script>
+<script src="js/web-apps.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/cursor-data.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/touchpad.js"></script>
+<script src="js/input.js"></script>
+<script src="js/freeform.js"></script>
+<script src="js/activation.js"></script>
+<script src="js/android-apps.js"></script>
+<script src="js/control-panel.js"></script>
+<script src="js/recycle-bin.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/media-player.js"></script>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/login.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* PrismaDroid dex - design tokens. Accent variables (--accent, --accent-deep, --accent-soft, --accent-ring, --on-accent)
+   are written at runtime by Prisma.pers.applyTheme(). */
+:root {
+  --prisma-blue: #0755F5; --prisma-deep-blue: #0637A5; --midnight-navy: #101B32; --soft-gray: #F4F6FA; --dark-background: #111318;
+  --desktop-radius: 8px; --window-radius: 8px;
+  --accent: #0755F5; --accent-deep: #0637A5; --accent-soft: rgba(7,85,245,.14); --accent-ring: rgba(7,85,245,.45); --on-accent: #fff;
+}
+
+/* ---- Windows 11 light (Mica #F3F3F3, layer fills, #1A1A1A text) ---------------------------------- */
+:root, [data-theme="light"] {
+  --bg-base: #F3F3F3;
+  --surface: #FFFFFF; --surface-2: #F3F3F3; --surface-3: #EBEBEB;
+  --text: #1A1A1A; --text-2: #5F5F5F; --text-3: #8A8A8A;
+  --border: #E5E5E5; --border-strong: #D1D1D1;
+  --control: #FFFFFF; --control-hover: #F6F6F6; --control-active: #F0F0F0;
+  --hover: rgba(0,0,0,.045); --hover-strong: rgba(0,0,0,.075); --track: #8A8A8A;
+  --scroll: rgba(0,0,0,.36); --scroll-hover: rgba(0,0,0,.55);
+  --menu-bg: rgba(252,252,252,.94); --flyout-bg: rgba(243,243,243,.88); --flyout-solid: #F3F3F3;
+  --tb-bg: rgba(243,243,243,.82); --tb-bg-solid: #F3F3F3; --tb-text: #1A1A1A; --tb-hover: rgba(0,0,0,.055);
+  --win-bg: #FFFFFF; --win-title: #F3F3F3; --win-title-inactive: #F9F9F9; --win-border: rgba(0,0,0,.14); --win-shadow: 0 8px 32px rgba(0,0,0,.26), 0 2px 8px rgba(0,0,0,.14); --win-shadow-inactive: 0 4px 16px rgba(0,0,0,.14);
+  --toast-bg: #1A1A1A; --toast-text: #fff;
+  --icon-label: #fff; --icon-shadow: 0 0 2px rgba(0,0,0,.85), 0 1px 4px rgba(0,0,0,.75);
+  --card: #FBFBFB; --card-hover: #F6F6F6; --sel: rgba(7,85,245,.12);
+  color-scheme: light;
+}
+
+/* ---- Windows 11 dark (Mica #202020, layer fills, white text) ------------------------------------- */
+[data-theme="dark"] {
+  --bg-base: #202020;
+  --surface: #2B2B2B; --surface-2: #202020; --surface-3: #323232;
+  --text: #FFFFFF; --text-2: #C8C8C8; --text-3: #9D9D9D;
+  --border: #383838; --border-strong: #4A4A4A;
+  --control: #2D2D2D; --control-hover: #323232; --control-active: #272727;
+  --hover: rgba(255,255,255,.06); --hover-strong: rgba(255,255,255,.1); --track: #9A9A9A;
+  --scroll: rgba(255,255,255,.34); --scroll-hover: rgba(255,255,255,.55);
+  --menu-bg: rgba(44,44,44,.95); --flyout-bg: rgba(38,38,38,.9); --flyout-solid: #262626;
+  --tb-bg: rgba(28,28,28,.82); --tb-bg-solid: #1C1C1C; --tb-text: #FFFFFF; --tb-hover: rgba(255,255,255,.08);
+  --win-bg: #272727; --win-title: #202020; --win-title-inactive: #2A2A2A; --win-border: rgba(255,255,255,.14); --win-shadow: 0 8px 32px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4); --win-shadow-inactive: 0 4px 16px rgba(0,0,0,.4);
+  --toast-bg: #FFFFFF; --toast-text: #1A1A1A;
+  --card: #2B2B2B; --card-hover: #323232; --sel: rgba(120,160,255,.2);
+  color-scheme: dark;
+}
+
+/* ---- Prisma blue: midnight navy surfaces with the Prisma accent --------------------------------- */
+[data-theme="prisma"] {
+  --bg-base: #0A1226;
+  --surface: #14213D; --surface-2: #101B32; --surface-3: #1B2B4D;
+  --text: #EEF3FF; --text-2: #A9B8D6; --text-3: #7C8DB0;
+  --border: #25365C; --border-strong: #34497A;
+  --control: #1C2C50; --control-hover: #243760; --control-active: #1A284A;
+  --hover: rgba(160,190,255,.09); --hover-strong: rgba(160,190,255,.17); --track: #3F5686;
+  --scroll: rgba(150,175,230,.35); --scroll-hover: rgba(150,175,230,.6);
+  --menu-bg: rgba(20,33,61,.95); --flyout-bg: rgba(16,27,50,.9); --flyout-solid: #101B32;
+  --tb-bg: rgba(10,18,38,.82); --tb-bg-solid: #0A1226; --tb-text: #EEF3FF; --tb-hover: rgba(160,190,255,.1);
+  --win-bg: #14213D; --win-title: #101B32; --win-title-inactive: #0F1A30; --win-border: rgba(130,165,255,.22); --win-shadow: 0 16px 50px rgba(2,6,20,.65), 0 2px 8px rgba(2,6,20,.45); --win-shadow-inactive: 0 8px 26px rgba(2,6,20,.45);
+  --toast-bg: #EEF3FF; --toast-text: #101B32;
+  --card: #1B2B4D; --card-hover: #223559; --sel: rgba(120,160,255,.22);
+  color-scheme: dark;
+}

@@ -1,0 +1,22 @@
+#widgets-layer { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tb-h); pointer-events: none; overflow: hidden; }
+.pw { position: absolute; pointer-events: auto; display: flex; flex-direction: column; border-radius: 10px; background: var(--flyout-bg); backdrop-filter: blur(14px); border: 1px solid var(--border); color: var(--text); box-shadow: 0 6px 20px rgba(0,0,0,.28); overflow: hidden; touch-action: none; }
+.pw.drag { opacity: .85; }
+.pw-bar { display: flex; align-items: center; justify-content: space-between; height: 22px; padding: 0 4px 0 10px; font-size: .72rem; color: var(--text-3); cursor: var(--cur-grab, grab); flex: none; }
+.pw-x { width: 20px; height: 20px; border: 0; border-radius: 4px; background: transparent; color: inherit; display: grid; place-items: center; cursor: var(--cur-pointer, pointer); opacity: 0; }
+.pw:hover .pw-x, .pw:focus-within .pw-x { opacity: 1; }
+.pw-x:hover { background: var(--hover-strong); }
+.pw-x .gi { width: 12px; height: 12px; }
+.pw-body { flex: 1; min-height: 0; padding: 0 12px 10px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.pw-rz { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: var(--cur-nwse, nwse-resize); }
+.pw-rz::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 7px; height: 7px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); opacity: .6; }
+.pw-time { font-size: 2rem; font-weight: 300; line-height: 1.1; }
+.pw-l { font-size: .78rem; color: var(--text-2); }
+.pw-v { font-size: 1.5rem; font-weight: 600; }
+.pw-s { font-size: .78rem; color: var(--text-3); }
+.pw-g svg { width: 100%; height: 30px; display: block; margin-top: 4px; }
+.pw-g polyline { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.pw-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: .74rem; font-style: normal; margin-top: 4px; }
+.pw-cal i { font-style: normal; padding: 2px 0; border-radius: 50%; }
+.pw-cal .pw-dn { color: var(--text-3); }
+.pw-cal .pw-today { background: var(--accent); color: var(--on-accent); }
+.pw-ta { flex: 1; width: 100%; resize: none; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: .88rem; padding: 0; }
