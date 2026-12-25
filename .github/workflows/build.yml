@@ -47,7 +47,7 @@ jobs:
             echo "Extracting: $ZIP_FILE"
             unzip -q "$ZIP_FILE" -d project-src
           fi
-          ROOT="$(find . -maxdepth 3 -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path './.git/*' -printf '%h\\n' | head -n 1)"
+          ROOT="$(find . -maxdepth 3 -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path './.git/*' -printf '%h' | head -n 1)"
           if [[ -z "$ROOT" ]]; then
             echo "ERROR: settings.gradle not found after extraction."
             find project-src -maxdepth 3 -type f | head -100
