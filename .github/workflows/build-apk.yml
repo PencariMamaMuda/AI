@@ -27,19 +27,25 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
       - name: Extract project
         run: |
-          mkdir source
+          rm -rf source
           unzip -q StarlingWindows-Android16-BuildReady.zip -d source
           test -f source/settings.gradle
           test -f source/app/build.gradle
+
+      - name: Install Android SDK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+        run: |
+          sdkmanager_path=$(command -v sdkmanager || true)
+          if [ -z "$sdkmanager_path" ]; then
+            sdkmanager_path=$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' -type f | sort | head -n 1)
+          fi
+          test -n "$sdkmanager_path"
+          yes | "$sdkmanager_path" --licenses >/dev/null
+          "$sdkmanager_path" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         working-directory: source
